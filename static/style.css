@@ -120,7 +120,7 @@ a:focus-visible {
   display: flex;
   height: 100vh;
   height: 100dvh;
-  width: 100vw;
+  width: 100%;
   overflow: hidden;
 }
 
@@ -184,6 +184,7 @@ a:focus-visible {
 
 .sidebar-scroll {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding-right: 2px;
   display: flex;
@@ -368,6 +369,11 @@ a:focus-visible {
   align-items: center;
   gap: 12px;
   min-width: 0;
+  flex: 1;
+}
+
+.header-left > div {
+  min-width: 0;
 }
 
 .header-title {
@@ -454,6 +460,8 @@ a:focus-visible {
   background: var(--bg-dark);
   border-bottom: 1px solid var(--border);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   flex-shrink: 0;
 }
 
@@ -949,6 +957,10 @@ a:focus-visible {
   margin-bottom: 10px;
 }
 
+.active-filters[hidden] {
+  display: none;
+}
+
 .active-filter-pill {
   display: inline-flex;
   align-items: center;
@@ -979,6 +991,7 @@ a:focus-visible {
 
 input[type="text"] {
   flex: 1;
+  min-width: 0;
   background: var(--bg-dark);
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -1347,6 +1360,21 @@ input[type="text"]:focus {
   display: none;
 }
 
+@media (hover: none) {
+  .movie-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-card);
+    border-color: var(--border);
+  }
+  .movie-card:hover .poster-wrap img {
+    transform: none;
+    filter: none;
+  }
+  .movie-card:hover .card-overlay {
+    opacity: 0;
+  }
+}
+
 /* ══ RESPONSIVE ══ */
 @media (max-width: 860px) {
   .mobile-only { display: inline-flex; }
@@ -1356,6 +1384,9 @@ input[type="text"]:focus {
     top: 0;
     left: 0;
     bottom: 0;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 85vw;
     transform: translateX(-100%);
     transition: transform 0.24s ease;
     box-shadow: 20px 0 50px rgba(0, 0, 0, 0.35);
@@ -1385,12 +1416,51 @@ input[type="text"]:focus {
 }
 
 @media (max-width: 600px) {
+  .header-sub {
+    display: none;
+  }
+  .header-title {
+    font-size: 1.08rem;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .header-btn {
+    padding: 7px 9px;
+  }
+  .header-status {
+    padding: 5px 8px;
+    font-size: 0.66rem;
+  }
+  .welcome-hero {
+    padding: 18px 16px;
+  }
+  .welcome-title {
+    font-size: 1.32rem;
+  }
+  input[type="text"] {
+    font-size: 16px;
+    padding: 11px 16px;
+  }
+  .modal-overlay {
+    padding: 12px;
+  }
+  .modal-card {
+    padding: 18px;
+    max-height: 90dvh;
+  }
   .modal-movie-grid {
     grid-template-columns: 1fr;
   }
   .modal-poster {
     max-width: 180px;
     margin: 0 auto;
+  }
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    text-align: center;
   }
 }
 

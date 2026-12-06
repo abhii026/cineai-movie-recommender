@@ -273,7 +273,9 @@ function resetChat() {
   lastPrompt = "";
   chatBody.innerHTML = welcomeHTML;
   showToast("Started a fresh conversation");
-  userInput.focus();
+  if (window.matchMedia("(pointer: fine)").matches) {
+    userInput.focus();
+  }
 }
 
 async function sendMessage() {
@@ -299,11 +301,17 @@ async function sendMessage() {
       }),
     });
 
-    const data = await res.json();
+    const rawText = await res.text();
+    let data = {};
+    try {
+      data = rawText ? JSON.parse(rawText) : {};
+    } catch {
+      data = {};
+    }
     removeEl(typingId);
 
     if (!res.ok || data.error) {
-      appendBubble("bot", `⚠️ ${data.error || "Something went wrong. Please try again."}`);
+      appendBubble("bot", `⚠️ ${data.error || `Server error (${res.status}). Please try again.`}`);
     } else {
       if (data.reply) {
         appendBubble("bot", data.reply);
@@ -696,7 +704,9 @@ function setLoading(on) {
   isLoading = on;
   sendBtn.disabled = on;
   userInput.disabled = on;
-  if (!on) userInput.focus();
+  if (!on && window.matchMedia("(pointer: fine)").matches) {
+    userInput.focus();
+  }
 }
 
 function scrollBottom() {
