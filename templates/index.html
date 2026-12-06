@@ -1,95 +1,211 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="editorial">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎬 AI Movie Recommender</title>
+  <title>CineAI — Editorial Film Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
 
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
   <div class="layout">
 
-    <!-- ── LEFT SIDEBAR ── -->
-    <aside class="sidebar">
+    <!-- ── LEFT DISCOVERY RAIL ── -->
+    <aside class="sidebar" id="sidebar" aria-label="Film Discovery Sidebar">
       <div class="sidebar-brand">
-        <span class="brand-icon">🎬</span>
-        <span class="brand-name">CineAI</span>
-      </div>
-
-      <nav class="sidebar-nav">
-        <p class="nav-label">Quick Picks</p>
-        <button class="nav-btn" onclick="sendChip('Action movies')">🔥 Action</button>
-        <button class="nav-btn" onclick="sendChip('Comedy movies')">😂 Comedy</button>
-        <button class="nav-btn" onclick="sendChip('Horror movies')">👻 Horror</button>
-        <button class="nav-btn" onclick="sendChip('Romance movies')">❤️ Romance</button>
-        <button class="nav-btn" onclick="sendChip('Sci-Fi movies')">🚀 Sci-Fi</button>
-        <button class="nav-btn" onclick="sendChip('Thriller movies')">🕵️ Thriller</button>
-        <button class="nav-btn" onclick="sendChip('Animated movies')">🎨 Animated</button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="dev-card">
-          <div class="dev-avatar">AS</div>
-          <div class="dev-info">
-            <p class="dev-name">Abhishek Singh & Ayush Singh</p>
-            <p class="dev-role">AI/ML Project · 2026</p>
+        <div class="brand-left">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+              <path d="M7 4v16M17 4v16M2 9h5M17 9h5M2 15h5M17 15h5"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">CineAI</span>
+            <span class="brand-tag">Film Journal</span>
           </div>
         </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <nav class="sidebar-nav">
+          <p class="nav-label">Genres</p>
+          <button class="nav-btn" data-prompt="Recommend 3 great Action movies"><span>🔥</span> Action</button>
+          <button class="nav-btn" data-prompt="Recommend 3 hilarious Comedy movies"><span>😂</span> Comedy</button>
+          <button class="nav-btn" data-prompt="Recommend 3 genuinely scary Horror movies"><span>👻</span> Horror</button>
+          <button class="nav-btn" data-prompt="Recommend 3 heartfelt Romance movies"><span>❤️</span> Romance</button>
+          <button class="nav-btn" data-prompt="Recommend 3 mind-expanding Sci-Fi movies"><span>🚀</span> Sci-Fi</button>
+          <button class="nav-btn" data-prompt="Recommend 3 gripping Thriller movies"><span>🕵️</span> Thriller</button>
+          <button class="nav-btn" data-prompt="Recommend 3 acclaimed Animated movies"><span>🎨</span> Animated</button>
+          <button class="nav-btn" data-prompt="Recommend 3 clever Mystery movies"><span>🧩</span> Mystery</button>
+        </nav>
+
+        <div class="sidebar-section">
+          <p class="nav-label">Curated Moods</p>
+          <div class="mood-grid">
+            <button class="mood-chip" data-prompt="Mind-bending movies with shocking twists">Mind-Bending</button>
+            <button class="mood-chip" data-prompt="Cozy feel-good movies for the weekend">Feel-Good</button>
+            <button class="mood-chip" data-prompt="Atmospheric movies for a rainy night">Rainy Night</button>
+            <button class="mood-chip" data-prompt="Underrated hidden gem movies">Hidden Gems</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <p class="nav-label">Industry &amp; Era</p>
+          <div class="filter-group">
+            <label class="filter-label" for="languageSelect">Cinema Industry</label>
+            <select id="languageSelect" class="filter-select">
+              <option value="Any">All Industries</option>
+              <option value="Indian">Indian Cinema (All)</option>
+              <option value="Bollywood">Bollywood (Hindi)</option>
+              <option value="Hollywood">Hollywood (English)</option>
+              <option value="South Indian">South Indian</option>
+              <option value="Korean">Korean Cinema</option>
+              <option value="Anime">Japanese Anime</option>
+              <option value="World">World Cinema</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="eraSelect">Release Era</label>
+            <select id="eraSelect" class="filter-select">
+              <option value="Any">Any Era</option>
+              <option value="2020s">2020s (Recent)</option>
+              <option value="2010s">2010s</option>
+              <option value="2000s">2000s</option>
+              <option value="Classic (pre-2000)">Classic (Pre-2000)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="watchlist-trigger" id="watchlistBtn" type="button">
+          <span>🔖 Saved Watchlist</span>
+          <span class="badge-count" id="watchlistCount">0</span>
+        </button>
       </div>
     </aside>
 
-    <!-- ── MAIN CHAT AREA ── -->
+    <!-- ── MAIN EDITORIAL STAGE ── -->
     <main class="chat-area">
 
-      <!-- Header -->
+      <!-- Header Masthead -->
       <header class="chat-header">
         <div class="header-left">
-          <div class="header-avatar">🤖</div>
+          <button class="icon-btn mobile-only" id="menuBtn" aria-label="Open menu">☰</button>
           <div>
-            <h1 class="header-title">AI Movie Recommender</h1>
-            <p class="header-sub">Ask me anything about movies</p>
+            <h1 class="header-title">Cinema Concierge</h1>
+            <p class="header-sub">Curated recommendations · IMDb ratings, cast &amp; trailers</p>
           </div>
         </div>
-        <div class="header-status">
-          <span class="status-dot"></span>
-          <span>Online</span>
+
+        <div class="header-actions">
+          <button class="header-btn" id="themeToggleBtn" type="button" title="Switch Editorial / Theater theme">
+            <span id="themeIcon">🌙</span><span class="btn-label" id="themeLabel">Theater</span>
+          </button>
+          <button class="header-btn" id="surpriseBtn" type="button" title="Get 3 surprise picks">
+            <span>🎲</span><span class="btn-label">Surprise</span>
+          </button>
+          <button class="header-btn" id="clearChatBtn" type="button" title="Start a new session">
+            <span>↺</span><span class="btn-label">New Session</span>
+          </button>
+          <div class="header-status" id="statusBadge" title="Service status">
+            <span class="status-dot"></span>
+            <span id="statusText">Online</span>
+          </div>
         </div>
       </header>
 
-      <!-- Messages -->
-      <section class="chat-body" id="chatBody">
-        <div class="message bot-message" id="welcomeMsg">
-          <div class="avatar-wrap">🤖</div>
-          <div class="bubble">
-            <p>Hey there! 👋 I'm your <strong>AI Movie Expert</strong>.</p>
-            <p style="margin-top:6px">Tell me your mood or a genre and I'll find <strong>3 perfect movies</strong> for you — with posters!</p>
-            <p class="hint-text">Try: <em>"thriller for a rainy night"</em> or <em>"feel-good comedy for weekend"</em></p>
+      <!-- Industry Quick-Filter Strip -->
+      <div class="industry-bar" id="industryBar" role="group" aria-label="Cinema industry filter">
+        <button type="button" class="industry-pill active" data-industry="Any">All Cinema</button>
+        <button type="button" class="industry-pill" data-industry="Indian">🇮🇳 Indian</button>
+        <button type="button" class="industry-pill" data-industry="Bollywood">🎬 Bollywood</button>
+        <button type="button" class="industry-pill" data-industry="Hollywood">🎥 Hollywood</button>
+        <button type="button" class="industry-pill" data-industry="South Indian">⚡ South Indian</button>
+        <button type="button" class="industry-pill" data-industry="Korean">🇰🇷 Korean</button>
+        <button type="button" class="industry-pill" data-industry="Anime">🎌 Anime</button>
+        <button type="button" class="industry-pill" data-industry="World">🌍 World</button>
+      </div>
+
+      <!-- Feed / Conversation -->
+      <section class="chat-body" id="chatBody" aria-live="polite">
+        <div class="welcome-hero" id="welcomeMsg">
+          <div class="welcome-top-row">
+            <span class="welcome-kicker">EDITION 2026 · CURATED SCREENINGS</span>
+            <span class="welcome-badge">3 Picks Per Search</span>
+          </div>
+          <h2 class="welcome-title">What kind of film belongs on your screen tonight?</h2>
+          <p class="welcome-copy">
+            Choose an industry above, browse genres on the left, or ask naturally by mood, director, plot twist, or a movie you already love.
+          </p>
+          <div class="starter-chips">
+            <button class="starter-chip" data-prompt="Best Bollywood suspense thrillers with plot twists">🇮🇳 Bollywood Thrillers</button>
+            <button class="starter-chip" data-prompt="Gripping South Indian action crime movies">⚡ South Indian Picks</button>
+            <button class="starter-chip" data-prompt="Mind-bending Hollywood sci-fi like Inception">🎥 Like Inception</button>
+            <button class="starter-chip" data-prompt="Top feel-good comedies for a weekend watch">🍿 Weekend Comedy</button>
           </div>
         </div>
       </section>
 
-      <!-- Input -->
+      <!-- Input Footer -->
       <footer class="chat-footer">
+        <div class="active-filters" id="activeFilters" hidden></div>
+
         <div class="input-wrap">
           <input
             type="text"
             id="userInput"
-            placeholder="Ask for a movie recommendation..."
+            maxlength="600"
+            placeholder="Describe a mood, movie, actor, or genre (e.g. '90s Bollywood crime thriller')..."
             autocomplete="off"
           />
-          <button id="sendBtn" onclick="sendMessage()" title="Send">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <button id="sendBtn" type="button" title="Find movies" aria-label="Send">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <line x1="22" y1="2" x2="11" y2="13"></line>
               <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
             </svg>
           </button>
         </div>
-        <p class="footer-note">Abhishek Singh & Ayush Singh &nbsp;·&nbsp; INT428: Artificial Intelligence Essentials</p>
+        <p class="footer-note">CineAI &nbsp;·&nbsp; Crafted by <strong>Abhishek Singh</strong></p>
       </footer>
 
     </main>
   </div>
+
+  <!-- ── MOVIE DETAILS MODAL ── -->
+  <div class="modal-overlay" id="movieModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeMovieModal" aria-label="Close movie details">✕</button>
+      <div class="modal-content" id="movieModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ── WATCHLIST MODAL ── -->
+  <div class="modal-overlay" id="watchlistModal" hidden role="dialog" aria-modal="true" aria-labelledby="watchlistTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header-row">
+        <h2 class="modal-heading" id="watchlistTitle">🔖 Saved Watchlist</h2>
+        <div class="modal-header-actions">
+          <button class="text-btn danger" id="clearWatchlistBtn" type="button">Clear All</button>
+          <button class="modal-close static" id="closeWatchlistModal" aria-label="Close watchlist">✕</button>
+        </div>
+      </div>
+      <div class="watchlist-body" id="watchlistBody"></div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="/static/script.js"></script>
 </body>
